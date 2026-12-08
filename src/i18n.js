@@ -1,6 +1,7 @@
 // Translate text nodes in place so the globe, icons and animation targets survive switching.
 const translations = new Map(Object.entries({
 '跳到正文':'Skip to content',
+'网站访问统计':'Website visit statistics', '累计浏览':'Page views', '访客数':'Visitors', '不蒜子':'Busuanzi',
 '项目目标':'Goal', '实现方式':'Implementation', '验证方式':'Verification',
 '关于我':'About', '项目作品':'Projects', '联系我':'Contact',
 'UNSW SYDNEY · 信息技术硕士在读':'UNSW SYDNEY · MASTER OF INFORMATION TECHNOLOGY',
@@ -32,7 +33,7 @@ const translations = new Map(Object.entries({
 '个人作品集网站':'personal portfolio website', '个人作品集':'PERSONAL PORTFOLIO',
 '构建中英双语响应式作品集，使用 Three.js 实现交互式点阵地球，并以 GSAP 制作页面动效；支持减少动态效果偏好，并为不支持 WebGL 的环境提供回退体验。':'Built a responsive bilingual portfolio with an interactive Three.js point-cloud globe and GSAP motion; respects reduced-motion preferences and provides a fallback where WebGL is unavailable.',
 '使用 esbuild 构建静态站点，并配置 GitHub Actions，在浏览器与无障碍检查通过后自动部署至 GitHub Pages。':'Built the static site with esbuild and configured GitHub Actions to deploy to GitHub Pages after browser and accessibility checks pass.',
-'编写 8 项 Playwright 端到端测试，覆盖语言切换、页面导航、外链安全、减少动态效果、WebGL 回退、JavaScript 异常及 360/375px 移动布局；并对中英文页面执行 axe WCAG 2.1 A/AA 检查。':'Wrote eight Playwright end-to-end tests covering language switching, navigation, external-link safety, reduced motion, WebGL fallback, JavaScript errors and 360/375px mobile layouts; also ran axe WCAG 2.1 A/AA checks in both languages.',
+'编写 9 项 Playwright 端到端测试，覆盖语言切换、页面导航、外链安全、减少动态效果、WebGL 回退、JavaScript 异常及 360/375px 移动布局；并对中英文页面执行 axe WCAG 2.1 A/AA 检查。':'Wrote nine Playwright end-to-end tests covering language switching, navigation, external-link safety, reduced motion, WebGL fallback, JavaScript errors and 360/375px mobile layouts; also ran axe WCAG 2.1 A/AA checks in both languages.',
 '交互体验 · 双语界面':'INTERACTION · BILINGUAL UI',
 '查看个人作品集网站源码':'View portfolio source on GitHub',
 '生成 · 增强 · 识别':'GENERATE · AUGMENT · IDENTIFY', '研究项目 / 01':'RESEARCH / 01',

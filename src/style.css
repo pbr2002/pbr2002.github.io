@@ -62,3 +62,15 @@ html[lang="en"] .education-heading h3{font-size:21px}html[lang="en"] .education-
 .project-tags span{font-size:11px;padding:7px 10px}
 #globe{touch-action:pan-y}
 @media(max-width:600px){.project-info .project-detail p{font-size:14px;line-height:1.85}.project-tags span{font-size:11px;padding:6px 9px}.project-detail{margin:16px 0}.language-switch button{min-width:34px;min-height:34px}}
+
+/* Shared visit totals, provided by Busuanzi on the production site. */
+.visit-stats{width:calc(100% - 40px);max-width:500px;margin:-24px auto 52px;padding:22px 26px 17px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,#12102788,#08091a88);text-align:center}
+.visit-metrics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.visit-metric+.visit-metric{border-left:1px solid var(--line);padding-left:24px}
+.visit-label{display:flex;align-items:center;justify-content:center;gap:8px;color:#b9aecb;font-size:11px;line-height:1.5}
+.visit-label svg{width:16px;height:16px;flex:none;color:#bea0f0}
+.visit-metric strong{display:block;margin-top:9px;color:#e7d9ff;font-size:26px;font-weight:500;line-height:1.3;letter-spacing:.5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.visit-note{margin:15px 0 0;color:#a19ab3;font-size:10px;line-height:1.7}
+.visit-note a{color:#bdb0d4;text-decoration:underline;text-decoration-color:#bdb0d440;text-underline-offset:3px}
+.visit-note a:hover{color:#e7d9ff}
+@media(max-width:600px){.visit-stats{margin-top:-12px;margin-bottom:30px;padding:19px 18px 15px}.visit-metrics{gap:16px}.visit-metric+.visit-metric{padding-left:16px}.visit-metric strong{font-size:24px}.visit-note{font-size:10px}}

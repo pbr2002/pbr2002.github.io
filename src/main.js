@@ -1,4 +1,5 @@
 import {localized} from './i18n.js';
+import './visit-stats.js';
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {renderStaticGlobe} from './globe-fallback.js';

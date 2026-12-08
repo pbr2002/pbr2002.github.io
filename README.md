@@ -12,12 +12,13 @@ A bilingual Chinese/English portfolio for Pang Boren, an Information Technology 
 - Responsive layout, keyboard-accessible controls, reduced-motion support, and a copy-email interaction.
 - Playwright checks for language switching, navigation, safe external links, reduced motion, a labeled static SVG WebGL fallback, email copy success/failure, JavaScript errors, and Chinese/English 360/375px layouts.
 - axe accessibility scans in Chinese and English, plus deterministic size budgets for the production JavaScript, CSS, and HTML.
+- Public pageview and visitor totals powered by Busuanzi, with bilingual loading and unavailable states.
 - Static build with no runtime server or API keys.
 
 ## Resume summary
 
 - Built and deployed a bilingual, responsive portfolio with an interactive Three.js globe and GSAP motion using a static esbuild pipeline.
-- Added eight Playwright end-to-end checks and WCAG 2.1 A/AA axe scans for both languages; GitHub Actions blocks deployment on test failures and enforces production asset budgets.
+- Added nine Playwright end-to-end checks and WCAG 2.1 A/AA axe scans for both languages; GitHub Actions blocks deployment on test failures and enforces production asset budgets.
 
 ## Tech stack
 
@@ -71,4 +72,12 @@ playwright.config.cjs Browser-test configuration
 - The main entry keeps navigation, translation, and contact actions independent of Three.js. The globe bundle loads only when its canvas intersects the viewport, with no remote textures or API keys.
 - The 3D render loop stops outside the viewport, in hidden tabs, and under reduced motion. System motion changes apply live; dragging, arrow keys, and resizing can still request a static redraw.
 - If the 3D bundle fails or WebGL is unavailable/lost, a static SVG shows Yangling and Sydney with accurate bilingual labels rather than claiming drag interaction.
-- Eight Playwright scenarios include real WebGL draw-call checks for motion changes, lazy loading, static fallback content, both mobile languages, and email-copy success/failure. Automated axe scans complement these checks; they do not establish complete accessibility conformance.
+- Nine Playwright scenarios include real WebGL draw-call checks for motion changes, lazy loading, static fallback content, both mobile languages, and email-copy success/failure. Automated axe scans complement these checks; they do not establish complete accessibility conformance.
+
+## Public visit statistics
+
+The footer uses [Busuanzi](https://busuanzi.ibruce.info/) to display site-wide page views (`site_pv`) and visitors (`site_uv`). Totals are stored by the service, shared across browsers, and requested only on `https://pbr2002.github.io`. Language switches and anchor navigation do not register additional views; reloading the page does. The request sends only the site origin as its referrer, without language query parameters or anchor fragments.
+
+Statistics start when tracking is introduced; earlier traffic cannot be recovered. Visitor numbers follow Busuanzi's UV definition and are not a count of identifiable people or recruiters. Blocked requests and provider failures can cause undercounting. The UI shows an em dash with an unavailable message if the request fails or times out, rather than inventing a zero or a cached total. Local/file previews do not register visits.
+
+The ninth Playwright scenario simulates the production origin and counter responses using local assets. It verifies shared totals, translation without recounting, a 375px layout, network errors, invalid data, and the local-preview exclusion without changing the live totals.

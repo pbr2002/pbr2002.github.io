@@ -10,7 +10,7 @@ test('switches the full page language and remembers the choice', async ({ page }
   await expect(page).toHaveTitle(/Portfolio/);
   await expect(page.getByRole('button', { name: 'Switch to English' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#projects').getByRole('heading', { name: 'Bilingual, interactive personal portfolio website' })).toBeVisible();
-  await expect(page.locator('#projects')).toContainText('eight Playwright end-to-end tests');
+  await expect(page.locator('#projects')).toContainText('nine Playwright end-to-end tests');
 
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
