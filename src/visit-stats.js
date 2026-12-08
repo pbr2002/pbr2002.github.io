@@ -1,6 +1,6 @@
 import {currentLanguage, localized} from './i18n.js';
 
-// Busuanzi keeps the shared totals; local previews never register visits.
+// The hosted Busuanzi service stores shared totals; identity stays in first-party storage.
 const panel = document.querySelector('#visit-stats');
 const views = document.querySelector('#total-pageviews');
 const visitors = document.querySelector('#total-visitors');
@@ -18,7 +18,7 @@ function render() {
   }
   const messages = {
     loading: localized('正在读取访问统计…', 'Loading visit statistics…'),
-    ready: localized('自接入统计起', 'Since tracking began'),
+    ready: localized('自修正统计起 · 同一浏览器去重', 'Since tracking fix · deduplicated by browser'),
     unavailable: localized('访问统计暂不可用', 'Visit statistics unavailable'),
     preview: localized('本地预览不计数', 'Local preview · visits are not counted'),
   };
@@ -29,30 +29,42 @@ render();
 document.addEventListener('languagechange', render);
 
 if (production) {
-  const script = document.createElement('script');
-  const callback = `portfolioVisits_${Date.now().toString(36)}`;
-  const timeout = setTimeout(() => finish('unavailable'), 12000);
+  const identityKey = 'boren-visit-identity';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
 
-  function finish(next) {
-    if (state !== 'loading') return;
-    clearTimeout(timeout);
-    state = next;
-    script.remove();
-    render();
+  async function countVisit() {
+    try {
+      let identity;
+      try { identity = localStorage.getItem(identityKey); } catch {}
+      const headers = {'x-bsz-referer': `${location.origin}/`};
+      if (identity) headers.Authorization = `Bearer ${identity}`;
+      const response = await fetch('https://bsz.dusays.com/api', {
+        method: 'POST',
+        credentials: 'omit',
+        referrerPolicy: 'origin',
+        headers,
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error('Statistics request failed');
+      const payload = await response.json();
+      const data = payload.data;
+      if (payload.success !== true || !data || ![data.site_pv, data.site_uv].every(value => Number.isSafeInteger(value) && value >= 0)) {
+        throw new Error('Invalid statistics response');
+      }
+      const nextIdentity = response.headers.get('Set-Bsz-Identity');
+      if (nextIdentity) {
+        try { localStorage.setItem(identityKey, nextIdentity); } catch {}
+      }
+      totals = data;
+      state = 'ready';
+    } catch {
+      state = 'unavailable';
+    } finally {
+      clearTimeout(timeout);
+      render();
+    }
   }
 
-  window[callback] = data => {
-    if (state !== 'loading') return;
-    if (!data || ![data.site_pv, data.site_uv].every(value => Number.isSafeInteger(value) && value >= 0)) {
-      finish('unavailable');
-      return;
-    }
-    totals = data;
-    finish('ready');
-  };
-  script.async = true;
-  script.referrerPolicy = 'origin';
-  script.src = `https://busuanzi.ibruce.info/busuanzi?jsonpCallback=${callback}`;
-  script.onerror = () => finish('unavailable');
-  document.head.append(script);
+  countVisit();
 }
