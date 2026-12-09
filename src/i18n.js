@@ -79,7 +79,7 @@ const translations = new Map(Object.entries({
 '视频审核工具功能流程示意':'Illustration of the video review workflow',
 
 '返回顶部':'Back to top', '点阵地球':'Dot globe',
-'EDUCATION / 学习经历':'EDUCATION / ACADEMIC BACKGROUND', '教育背景':'Education',
+'EDUCATION / 学习经历':'EDUCATION / ACADEMIC BACKGROUND', '教育背景':'Education', '新南威尔士大学':'UNSW Sydney',
 '本科':'Bachelor’s degree', '硕士':'Master’s degree',
 '西北农林科技大学':'Northwest A&F University', '数据科学与大数据技术':'Data Science and Big Data Technology',
 '信息技术硕士':'Master of Information Technology',
