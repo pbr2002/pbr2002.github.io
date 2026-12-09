@@ -74,3 +74,5 @@ html[lang="en"] .education-heading h3{font-size:21px}html[lang="en"] .education-
 .visit-note a{color:#bdb0d4;text-decoration:underline;text-decoration-color:#bdb0d440;text-underline-offset:3px}
 .visit-note a:hover{color:#e7d9ff}
 @media(max-width:600px){.visit-stats{margin-top:-12px;margin-bottom:30px;padding:19px 18px 15px}.visit-metrics{gap:16px}.visit-metric+.visit-metric{padding-left:16px}.visit-metric strong{font-size:24px}.visit-note{font-size:10px}}
+
+.resume-card h3{margin:0 0 10px;font-size:24px}.resume-card h4{margin:13px 0 4px;font-size:16px;overflow-wrap:anywhere}.resume-card p,.resume-card dd{margin:3px 0;color:#ded9f3;line-height:1.55}.resume-card .role-meta{color:#bfb2e0;font-size:.85rem}.resume-card article+article{margin-top:14px;padding-top:3px;border-top:1px solid #b6a1e233}.resume-card dl{margin:0;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:3px 18px}.resume-card dt{align-self:center;font-weight:650;color:#ede6ff}@media(max-width:600px){.resume-card dl{grid-template-columns:1fr;gap:0}.resume-card dt:not(:first-child){margin-top:8px}}

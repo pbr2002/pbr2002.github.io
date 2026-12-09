@@ -4,9 +4,14 @@ const AxeBuilder = require('@axe-core/playwright').default;
 test('switches the full page language and remembers the choice', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle(/庞博仁/);
+  await expect(page.locator('#experience')).toContainText('内容审核流程自动化');
+  await expect(page.locator('#experience')).toContainText('93 项通过');
+  await expect(page.locator('#skills')).toContainText('Kotlin');
 
   await page.getByRole('button', { name: 'Switch to English' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#experience')).toContainText('Submitted it for review', { ignoreCase: true });
+  await expect(page.locator('#skills')).toContainText('SQL migrations');
   await expect(page).toHaveTitle(/Portfolio/);
   await expect(page.getByRole('button', { name: 'Switch to English' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#projects').getByRole('heading', { name: 'Bilingual, interactive personal portfolio website' })).toBeVisible();
