@@ -11,8 +11,8 @@ const translations = new Map(Object.entries({
 "平均效率提升 25%":"25% higher average throughput",
 "每人每天约节省 30 分钟。":"Saved approximately 30 minutes per person per day.",
 
-"悉尼大学和 Link Group Pty Ltd（LinkPOS）":"The University of Sydney and Link Group Pty Ltd (LinkPOS)",
-"AI 项目实习生 · 澳大利亚悉尼 · 2026.11 至今":"AI Project Intern · Sydney, Australia · Nov 2026 – Present",
+"悉尼大学与领科集团有限公司":"The University of Sydney and Link Group Pty Ltd (LinkPOS)",
+"人工智能项目实习生 · 澳大利亚悉尼 · 2026.11 至今":"AI Project Intern · Sydney, Australia · Nov 2026 – Present",
 "西安初星信息技术有限公司":"Xi’an Chuxing Information Technology Co., Ltd.",
 "Python 自动化开发实习生 · 中国西安 · 2025.12–2026.08":"Python Automation Development Intern · Xi’an, China · Dec 2025 – Aug 2026",
 "实习经历":"Internship Experience",
