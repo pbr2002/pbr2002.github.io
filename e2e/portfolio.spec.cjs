@@ -63,13 +63,20 @@ test('contact actions copy email safely and external links use safe rel attribut
   await expect(page.locator('#toast')).toContainText('Select and copy: pbr130922@gmail.com');
 });
 
-test('fits common narrow mobile widths without horizontal scrolling', async ({ page }) => {
-  for (const width of [375, 360]) {
+test('stacks internship cards on desktop and mobile in both languages', async ({ page }) => {
+  for (const width of [1440, 375, 360]) {
     await page.setViewportSize({ width, height: 812 });
-    for (const language of ['zh','en']) {
-    await page.goto('/?lang='+language);
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    for (const language of ['zh', 'en']) {
+      await page.goto('/?lang=' + language);
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      const cards = page.locator('#experience .experience-card');
+      await expect(cards).toHaveCount(2);
+      const first = await cards.nth(0).boundingBox();
+      const second = await cards.nth(1).boundingBox();
+      expect(Math.abs(first.x - second.x)).toBeLessThan(1);
+      expect(Math.abs(first.width - second.width)).toBeLessThan(1);
+      expect(second.y).toBeGreaterThan(first.y + first.height);
     }
   }
 });
