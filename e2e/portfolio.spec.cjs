@@ -64,7 +64,7 @@ test('contact actions copy email safely and external links use safe rel attribut
 });
 
 test('stacks internship cards on desktop and mobile in both languages', async ({ page }) => {
-  for (const width of [1440, 375, 360]) {
+  for (const width of [1440, 800, 375, 360]) {
     await page.setViewportSize({ width, height: 812 });
     for (const language of ['zh', 'en']) {
       await page.goto('/?lang=' + language);
@@ -77,6 +77,20 @@ test('stacks internship cards on desktop and mobile in both languages', async ({
       expect(Math.abs(first.x - second.x)).toBeLessThan(1);
       expect(Math.abs(first.width - second.width)).toBeLessThan(1);
       expect(second.y).toBeGreaterThan(first.y + first.height);
+      for (const card of await cards.all()) {
+        const main = await card.locator('.experience-main').boundingBox();
+        const results = card.locator('.experience-results');
+        const outcome = await results.boundingBox();
+        await expect(results.getByText(language === 'en' ? 'Project Outcomes' : '项目成果', { exact: true })).toBeVisible();
+        await expect(results.locator('.experience-proof span')).toHaveCount(2);
+        if (width >= 761) {
+          expect(outcome.x).toBeGreaterThan(main.x + main.width);
+          expect(Math.abs(outcome.y - main.y)).toBeLessThan(1);
+        } else {
+          expect(Math.abs(outcome.x - main.x)).toBeLessThan(1);
+          expect(outcome.y).toBeGreaterThan(main.y + main.height);
+        }
+      }
     }
   }
 });

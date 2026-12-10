@@ -77,3 +77,15 @@ html[lang="en"] .education-heading h3{font-size:21px}html[lang="en"] .education-
 
 
 .experience-section{margin-top:38px}.experience-heading{margin-bottom:15px}.experience-heading .eyebrow{margin:0 0 7px}.experience-heading h3{margin:0;font-size:clamp(23px,3.2vw,34px);letter-spacing:-.035em}.experience-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.experience-card{position:relative;min-width:0;padding:25px 27px;background:radial-gradient(ellipse at 100% 0%,#7256b626,transparent 58%),linear-gradient(140deg,#10102a,#08091f);border-color:#b6a1e231}.experience-card:nth-child(2){background:radial-gradient(ellipse at 100% 0%,#45578f26,transparent 58%),linear-gradient(140deg,#0e112a,#08091f)}.experience-card .experience-kicker{margin:0 0 11px;color:#c7b5ff}.experience-card h4{margin:0;color:#f6f2ff;font-size:clamp(17px,2.2vw,23px);letter-spacing:-.022em;line-height:1.25;overflow-wrap:anywhere}.experience-card p{margin:11px 0 0;color:#ded7ef;line-height:1.55}.experience-card .experience-role{margin-top:7px;color:#c0b3de;font-size:.83rem}.experience-proof{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.experience-proof span{padding:4px 9px;border:1px solid #b6a1e238;border-radius:8px;background:#a78bfa11;color:#e9e0ff;font-size:.77rem;font-weight:650}.experience-card .experience-note{color:#c0b3de;font-size:.77rem}@media(max-width:700px){.experience-section{margin-top:28px}.experience-grid{gap:12px}.experience-card{padding:20px 17px}}
+
+/* Keep entries stacked; use desktop card width to separate work from outcomes. */
+.experience-main,.experience-results{min-width:0}
+.experience-results{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.experience-card .experience-results-label{margin:0;color:#c7b5ff;font-size:.7rem;font-weight:650;letter-spacing:.09em}
+.experience-results .experience-proof{margin-top:8px}
+.experience-results .experience-note{margin-top:9px}
+@media(min-width:761px){
+  .experience-card{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:stretch}
+  .experience-results{align-self:stretch;display:flex;flex-direction:column;justify-content:center;margin-top:0;padding:0 0 0 clamp(18px,2.3vw,32px);border-top:0;border-inline-start:1px solid var(--line)}
+  .experience-results .experience-proof{gap:8px}
+}

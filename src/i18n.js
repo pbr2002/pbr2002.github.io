@@ -16,6 +16,7 @@ const translations = new Map(Object.entries({
 "西安初星信息技术有限公司":"Xi’an Chuxing Information Technology Co., Ltd.",
 "Python 自动化开发实习生 · 中国西安 · 2025.12–2026.08":"Python Automation Development Intern · Xi’an, China · Dec 2025 – Aug 2026",
 "实习经历":"Internship Experience",
+"项目成果":"Project Outcomes",
 
 '跳到正文':'Skip to content',
 '网站访问统计':'Website visit statistics', '累计浏览':'Page views', '访客数':'Visitors', '不蒜子':'Busuanzi',
