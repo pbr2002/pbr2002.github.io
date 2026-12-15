@@ -6,7 +6,7 @@ const translations = new Map(Object.entries({
 "93 项本地测试通过":"93 local tests passed",
 "后续本地测试另有 12 项跳过；商品匹配集成测试使用模拟模型响应。":"12 tests were skipped in the later local run; product-matching integration tests used mocked model responses.",
 "内容审核流程自动化项目":"Content Review Automation Project",
-"开发 Excel 审核辅助工具，支持结果回写、自动保存与断点续跑，供 5 名同事使用。按批次统计通过率，对照项目目标筛选需复核的批次。":"Built an Excel review tool with result write-back, auto-save and checkpoint recovery, used by five team members. Tracked batch pass rates against project targets to identify batches for re-review.",
+"开发 Excel 审核辅助工具，支持结果回写、自动保存与断点续跑，供 5 名同事使用。工具自动计算并显示各批次的审核通过率，便于对照项目目标筛选需复核的批次。":"Built an Excel review tool with result write-back, auto-save and checkpoint recovery, used by five team members. The tool automatically calculates and displays batch pass rates, making it easier to identify batches for re-review against project targets.",
 "支撑 108 万条审核任务":"1.08 million review tasks supported",
 "平均效率提升 25%":"25% higher average throughput",
 "每人每天约节省 30 分钟。":"Saved approximately 30 minutes per person per day.",
