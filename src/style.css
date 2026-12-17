@@ -89,3 +89,16 @@ html[lang="en"] .education-heading h3{font-size:21px}html[lang="en"] .education-
   .experience-results{align-self:stretch;display:flex;flex-direction:column;justify-content:center;margin-top:0;padding:0 0 0 clamp(18px,2.3vw,32px);border-top:0;border-inline-start:1px solid var(--line)}
   .experience-results .experience-proof{gap:8px}
 }
+
+/* Honors section uses the same year-to-detail rhythm as the experience cards. */
+.honors-section { scroll-margin-top: 78px; }
+.honors-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.honor-card { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 18px; align-items: baseline; padding: 20px 24px; }
+.honor-year { color: #c4b5fd; font-size: .95rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.honor-card h3 { margin: 0; font-size: clamp(1rem, 2.4vw, 1.22rem); }
+.honor-card p { margin: .35rem 0 0; color: #b3aec6; line-height: 1.5; }
+@media(max-width: 600px) {
+  .honor-card { grid-template-columns: 3rem minmax(0, 1fr); gap: 12px; padding: 16px; }
+}
+
+.honors-section .section-number { color: #b3a0d8; }

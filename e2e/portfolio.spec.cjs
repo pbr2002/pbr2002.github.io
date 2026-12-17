@@ -189,6 +189,16 @@ test('shows Learn Code and the competition award on desktop and mobile in both l
       await expect(card).toContainText(language === 'en' ? '17 simulated model calls instead of 34' : '模拟模型调用由 34 次降至 17 次');
       await expect(card.getByRole('link')).toHaveAttribute('href', 'https://github.com/pbr2002/CodeTrail-Learn');
       await expect(page.locator('#honors')).toContainText(language === 'en' ? 'Third Prize, Northwest Regional Round' : '西北地区赛三等奖');
+      const honors = page.locator('main > section').last();
+      await expect(honors).toHaveAttribute('id', 'honors');
+      await expect(honors.getByRole('listitem')).toHaveCount(3);
+      await expect(honors.getByRole('listitem').nth(0)).toContainText(language === 'en' ? 'Outstanding Undergraduate Thesis' : '院级优秀本科毕业论文');
+      await expect(honors.getByRole('listitem').nth(2)).toContainText(language === 'en' ? 'Outstanding Participant' : '训练营优秀学员');
+      await expect(page.locator('header nav a').last()).toHaveAttribute('href', '#honors');
+      if (width > 800) {
+        await page.locator('header nav a').last().click();
+        await expect(page).toHaveURL(/#honors$/);
+      }
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
   }
