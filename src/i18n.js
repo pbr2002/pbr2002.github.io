@@ -1,5 +1,14 @@
 // Translate text nodes in place so the globe, icons and animation targets survive switching.
 const translations = new Map(Object.entries({
+'代码库导航':'Codebase navigation',
+'项目架构':'Project architecture',
+'学习路线 → 源码':'Guided learning → Source code',
+'个人荣誉':'Honors',
+'中国大学生计算机设计大赛省级三等奖':'Provincial Third Prize, Chinese Collegiate Computing Competition',
+'独立开发并开源的 macOS 代码库阅读工具，帮助开发者上手陌生项目。':'Independently built an open-source macOS codebase explorer to help developers get oriented in unfamiliar projects.',
+'生成整个项目的架构导图与分步学习路线；点击节点或步骤即可跳转到相关源码。':'Generates whole-project architecture maps and guided learning paths, with direct navigation from any mapped node or step to the relevant source code.',
+'查看 Learn Code 源码':'View Learn Code source',
+'个人项目 / 04':'PERSONAL PROJECT / 04',
 "AI 点餐推荐合作项目":"Joint AI Ordering Project",
 "将 V1/V2 输入理解从 AWS Bedrock 迁至 OpenRouter 并提交评审；商品匹配及其余推荐调用的迁移在本地完成。":"Migrated V1/V2 input understanding from AWS Bedrock to OpenRouter and submitted it for review. Extended the migration locally to product matching and the remaining recommendation calls.",
 "34 项定向测试通过":"34 targeted tests passed",

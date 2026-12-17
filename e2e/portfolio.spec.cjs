@@ -39,7 +39,7 @@ test('all in-page links lead to an existing section', async ({ page }) => {
   await page.getByRole('link', { name: /项目作品/ }).click();
   await expect(page).toHaveURL(/#projects$/);
   await expect(page.locator('#projects')).toBeVisible();
-  await expect(page.locator('#projects .portfolio-project')).toContainText('中英双语交互式');
+  await expect(page.locator('#projects .portfolio-project:not(#learn-code)')).toContainText('中英双语交互式');
 });
 
 test('contact actions copy email safely and external links use safe rel attributes', async ({ page }) => {
@@ -175,5 +175,20 @@ test('has no WCAG 2.1 A or AA violations in Chinese or English', async ({ page }
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .analyze();
     expect(results.violations, `${language}: ${JSON.stringify(results.violations, null, 2)}`).toEqual([]);
+  }
+});
+
+test('shows Learn Code and the competition award on desktop and mobile in both languages', async ({ page }) => {
+  for (const width of [1440, 360]) {
+    await page.setViewportSize({ width, height: 812 });
+    for (const language of ['zh', 'en']) {
+      await page.goto('/?lang=' + language);
+      const card = page.locator('#learn-code');
+      await expect(card.getByRole('heading', { name: 'Learn Code' })).toBeVisible();
+      await expect(card).toContainText(language === 'en' ? 'whole-project architecture maps' : '架构导图与分步学习路线');
+      await expect(card.getByRole('link')).toHaveAttribute('href', 'https://github.com/pbr2002/CodeTrail-Learn');
+      await expect(page.locator('#honors')).toContainText(language === 'en' ? 'Provincial Third Prize' : '省级三等奖');
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
   }
 });
