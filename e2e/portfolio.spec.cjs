@@ -178,7 +178,7 @@ test('has no WCAG 2.1 A or AA violations in Chinese or English', async ({ page }
   }
 });
 
-test('shows Learn Code and the Honors register on desktop and mobile in both languages', async ({ page }) => {
+test('shows Learn Code and the restored Honors cards on desktop and mobile in both languages', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const width of [1440, 768, 375, 360]) {
     await page.setViewportSize({ width, height: 812 });
@@ -202,7 +202,7 @@ test('shows Learn Code and the Honors register on desktop and mobile in both lan
       await expect(page.locator('main + footer')).toBeVisible();
       const awards = honors.getByRole('listitem');
       await expect(awards).toHaveCount(3);
-      await expect(awards.locator('time')).toHaveText(['2025', '2024', '2023']);
+      await expect(awards.locator('.honor-year')).toHaveText(['2025', '2024', '2023']);
       await expect(awards.locator('h3')).toHaveText(language === 'en' ? [
         'Outstanding Undergraduate Thesis (School Award)',
         'Third Prize, Northwest Regional Round',
@@ -213,19 +213,21 @@ test('shows Learn Code and the Honors register on desktop and mobile in both lan
         'Chinese Collegiate Computing Competition',
         'Niukou Software · School of Information Engineering, Northwest A&F University',
       ] : ['西北农林科技大学信息工程学院', '中国大学生计算机设计大赛', '纽扣软件 · 西北农林科技大学信息工程学院']);
-      const register = await honors.getByRole('list').boundingBox();
-      for (const award of await awards.all()) {
-        const year = await award.locator('time').boundingBox();
-        const name = await award.getByRole('heading').boundingBox();
-        const issuer = await award.locator('p').boundingBox();
+      const cards = honors.locator('.card.honor-card');
+      await expect(cards).toHaveCount(3);
+      await expect(honors.getByRole('list')).toHaveCSS('row-gap', '12px');
+      let previous;
+      for (const card of await cards.all()) {
+        const box = await card.boundingBox();
+        const year = await card.locator('.honor-year').boundingBox();
+        const name = await card.getByRole('heading').boundingBox();
+        const issuer = await card.locator('p').boundingBox();
         expect(year.x).toBeLessThan(name.x);
-        expect(issuer.x + issuer.width).toBeLessThan(register.x + register.width);
-        if (width > 600) {
-          expect(issuer.x).toBeGreaterThan(name.x + name.width);
-        } else {
-          expect(issuer.x).toBe(name.x);
-          expect(issuer.y).toBeGreaterThan(name.y + name.height);
-        }
+        expect(issuer.x).toBe(name.x);
+        expect(issuer.y).toBeGreaterThan(name.y + name.height);
+        expect(issuer.x + issuer.width).toBeLessThan(box.x + box.width);
+        if (previous) expect(box.y - previous.y - previous.height).toBeCloseTo(12);
+        previous = box;
       }
       await nav.nth(2).click();
       await expect(page).toHaveURL(/#honors$/);
