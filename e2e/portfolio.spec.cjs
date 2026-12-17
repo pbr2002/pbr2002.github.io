@@ -187,7 +187,7 @@ test('shows Learn Code and the competition award on desktop and mobile in both l
       await expect(card.getByRole('heading', { name: 'Learn Code' })).toBeVisible();
       await expect(card).toContainText(language === 'en' ? 'whole-project architecture maps' : '架构导图与分步学习路线');
       await expect(card.getByRole('link')).toHaveAttribute('href', 'https://github.com/pbr2002/CodeTrail-Learn');
-      await expect(page.locator('#honors')).toContainText(language === 'en' ? 'Provincial Third Prize' : '省级三等奖');
+      await expect(page.locator('#honors')).toContainText(language === 'en' ? 'Third Prize, Northwest Regional Round' : '西北地区赛三等奖');
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
   }

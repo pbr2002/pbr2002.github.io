@@ -4,7 +4,7 @@ const translations = new Map(Object.entries({
 '项目架构':'Project architecture',
 '学习路线 → 源码':'Guided learning → Source code',
 '个人荣誉':'Honors',
-'中国大学生计算机设计大赛省级三等奖':'Provincial Third Prize, Chinese Collegiate Computing Competition',
+'2024 年中国大学生计算机设计大赛西北地区赛三等奖':'Third Prize, Northwest Regional Round, 2024 Chinese Collegiate Computing Competition',
 '独立开发并开源的 macOS 代码库阅读工具，帮助开发者上手陌生项目。':'Independently built an open-source macOS codebase explorer to help developers get oriented in unfamiliar projects.',
 '生成整个项目的架构导图与分步学习路线；点击节点或步骤即可跳转到相关源码。':'Generates whole-project architecture maps and guided learning paths, with direct navigation from any mapped node or step to the relevant source code.',
 '查看 Learn Code 源码':'View Learn Code source',
