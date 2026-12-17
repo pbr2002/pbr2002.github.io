@@ -7,6 +7,8 @@ const translations = new Map(Object.entries({
 '2024 年中国大学生计算机设计大赛西北地区赛三等奖':'Third Prize, Northwest Regional Round, 2024 Chinese Collegiate Computing Competition',
 '独立开发并开源的 macOS 代码库阅读工具，帮助开发者上手陌生项目。':'Independently built an open-source macOS codebase explorer to help developers get oriented in unfamiliar projects.',
 '生成整个项目的架构导图与分步学习路线；点击节点或步骤即可跳转到相关源码。':'Generates whole-project architecture maps and guided learning paths, with direct navigation from any mapped node or step to the relevant source code.',
+'验证结果':'Test results',
+'本地离线模拟：对比 0.5.1，在含 16 个 Python 文件的合成测试项目中，首次生成导图的模拟模型调用由 34 次降至 17 次，模拟超时由 8 次降至 0 次，架构图与学习路线均覆盖全部 16 个文件。另通过 49 项 Python 测试和 7 个 JavaScript 测试脚本。':'Offline simulation versus 0.5.1: on a synthetic 16-file Python project, initial map generation used 17 simulated model calls instead of 34, with simulated timeouts falling from 8 to 0. The architecture map and learning path each covered all 16 files. Separately, 49 Python tests and 7 JavaScript test scripts passed.',
 '查看 Learn Code 源码':'View Learn Code source',
 '个人项目 / 04':'PERSONAL PROJECT / 04',
 "AI 点餐推荐合作项目":"Joint AI Ordering Project",

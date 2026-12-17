@@ -186,6 +186,7 @@ test('shows Learn Code and the competition award on desktop and mobile in both l
       const card = page.locator('#learn-code');
       await expect(card.getByRole('heading', { name: 'Learn Code' })).toBeVisible();
       await expect(card).toContainText(language === 'en' ? 'whole-project architecture maps' : '架构导图与分步学习路线');
+      await expect(card).toContainText(language === 'en' ? '17 simulated model calls instead of 34' : '模拟模型调用由 34 次降至 17 次');
       await expect(card.getByRole('link')).toHaveAttribute('href', 'https://github.com/pbr2002/CodeTrail-Learn');
       await expect(page.locator('#honors')).toContainText(language === 'en' ? 'Third Prize, Northwest Regional Round' : '西北地区赛三等奖');
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
