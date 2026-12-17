@@ -178,8 +178,9 @@ test('has no WCAG 2.1 A or AA violations in Chinese or English', async ({ page }
   }
 });
 
-test('shows Learn Code and the competition award on desktop and mobile in both languages', async ({ page }) => {
-  for (const width of [1440, 360]) {
+test('shows Learn Code and the Honors register on desktop and mobile in both languages', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [1440, 768, 375, 360]) {
     await page.setViewportSize({ width, height: 812 });
     for (const language of ['zh', 'en']) {
       await page.goto('/?lang=' + language);
@@ -188,17 +189,50 @@ test('shows Learn Code and the competition award on desktop and mobile in both l
       await expect(card).toContainText(language === 'en' ? 'whole-project architecture maps' : '架构导图与分步学习路线');
       await expect(card).toContainText(language === 'en' ? '17 simulated model calls instead of 34' : '模拟模型调用由 34 次降至 17 次');
       await expect(card.getByRole('link')).toHaveAttribute('href', 'https://github.com/pbr2002/CodeTrail-Learn');
-      await expect(page.locator('#honors')).toContainText(language === 'en' ? 'Third Prize, Northwest Regional Round' : '西北地区赛三等奖');
-      const honors = page.locator('main > section').last();
-      await expect(honors).toHaveAttribute('id', 'honors');
-      await expect(honors.getByRole('listitem')).toHaveCount(3);
-      await expect(honors.getByRole('listitem').nth(0)).toContainText(language === 'en' ? 'Outstanding Undergraduate Thesis' : '院级优秀本科毕业论文');
-      await expect(honors.getByRole('listitem').nth(2)).toContainText(language === 'en' ? 'Outstanding Participant' : '训练营优秀学员');
-      await expect(page.locator('header nav a').last()).toHaveAttribute('href', '#honors');
-      if (width > 800) {
-        await page.locator('header nav a').last().click();
-        await expect(page).toHaveURL(/#honors$/);
+      const sections = page.locator('main > section');
+      expect(await sections.evaluateAll(nodes => nodes.map(node => node.id))).toEqual(['home', 'about', 'projects', 'honors', 'contact']);
+      const nav = page.locator('header nav a');
+      expect(await nav.evaluateAll(nodes => nodes.map(node => node.hash))).toEqual(['#about', '#projects', '#honors', '#contact']);
+      const honors = page.locator('#honors');
+      const contact = page.locator('#contact');
+      await expect(honors.getByRole('heading', { level: 2 })).toHaveText(language === 'en' ? 'Honors' : '个人荣誉');
+      await expect(honors.locator('.section-number')).toHaveText('03 /');
+      await expect(contact.locator('.section-number')).toHaveText('04 /');
+      await expect(page.locator('#contact + #visit-stats')).toBeVisible();
+      await expect(page.locator('main + footer')).toBeVisible();
+      const awards = honors.getByRole('listitem');
+      await expect(awards).toHaveCount(3);
+      await expect(awards.locator('time')).toHaveText(['2025', '2024', '2023']);
+      await expect(awards.locator('h3')).toHaveText(language === 'en' ? [
+        'Outstanding Undergraduate Thesis (School Award)',
+        'Third Prize, Northwest Regional Round',
+        'Outstanding Participant, Industry–Education Training Camp',
+      ] : ['院级优秀本科毕业论文（设计）', '西北地区赛三等奖', '产教融合训练营优秀学员']);
+      await expect(awards.locator('p')).toHaveText(language === 'en' ? [
+        'School of Information Engineering, Northwest A&F University',
+        'Chinese Collegiate Computing Competition',
+        'Niukou Software · School of Information Engineering, Northwest A&F University',
+      ] : ['西北农林科技大学信息工程学院', '中国大学生计算机设计大赛', '纽扣软件 · 西北农林科技大学信息工程学院']);
+      const register = await honors.getByRole('list').boundingBox();
+      for (const award of await awards.all()) {
+        const year = await award.locator('time').boundingBox();
+        const name = await award.getByRole('heading').boundingBox();
+        const issuer = await award.locator('p').boundingBox();
+        expect(year.x).toBeLessThan(name.x);
+        expect(issuer.x + issuer.width).toBeLessThan(register.x + register.width);
+        if (width > 600) {
+          expect(issuer.x).toBeGreaterThan(name.x + name.width);
+        } else {
+          expect(issuer.x).toBe(name.x);
+          expect(issuer.y).toBeGreaterThan(name.y + name.height);
+        }
       }
+      await nav.nth(2).click();
+      await expect(page).toHaveURL(/#honors$/);
+      await expect(honors.getByRole('heading', { level: 2 })).toBeInViewport();
+      await nav.nth(3).click();
+      await expect(page).toHaveURL(/#contact$/);
+      await expect(contact.getByRole('heading', { level: 2 })).toBeInViewport();
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
   }
