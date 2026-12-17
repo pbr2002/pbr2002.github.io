@@ -5,7 +5,11 @@ test('switches the full page language and remembers the choice', async ({ page }
   await page.goto('/');
   await expect(page).toHaveTitle(/庞博仁/);
   await expect(page.locator('#experience')).toContainText('内容审核流程自动化');
-  await expect(page.locator('#experience')).toContainText('93 项本地测试通过');
+  const linkpos = page.locator('#experience .experience-card').first();
+  await expect(linkpos).toContainText('先由 AI 识别意图');
+  await expect(linkpos).toContainText('问候、精确查价和简单推荐直接用模板或数据库查询回应');
+  await expect(linkpos.locator('.experience-proof span')).toHaveText(['验证 4 个端到端场景', '3 个场景：模型调用从 2 次降至 1 次']);
+  await expect(linkpos.locator('.experience-note')).toHaveText('使用本地 PostgreSQL 和真实 OpenRouter 调用验证。');
   await expect(page.locator('#skills')).toHaveCount(0);
   await expect(page.locator('#experience .experience-card')).toHaveCount(2);
   await expect(page.locator('.education-card').getByRole('heading', {name:'新南威尔士大学',exact:true})).toBeVisible();
@@ -13,7 +17,10 @@ test('switches the full page language and remembers the choice', async ({ page }
   await page.getByRole('button', { name: 'Switch to English' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('#experience')).toContainText('Submitted it for review', { ignoreCase: true });
-  await expect(page.locator('#experience')).toContainText('93 local tests passed');
+  await expect(linkpos).toContainText('AI classifies intent first');
+  await expect(linkpos).toContainText('supported greetings, exact price queries and simple recommendations are handled with templates or database lookups');
+  await expect(linkpos.locator('.experience-proof span')).toHaveText(['4 end-to-end scenarios tested', '3 scenarios: one model call instead of two']);
+  await expect(linkpos.locator('.experience-note')).toHaveText('Tested with local PostgreSQL and live OpenRouter calls.');
   await expect(page.locator('#skills')).toHaveCount(0);
   await expect(page.locator('.education-card').getByRole('heading', {name:'UNSW Sydney',exact:true})).toBeVisible();
   await expect(page).toHaveTitle(/Portfolio/);
