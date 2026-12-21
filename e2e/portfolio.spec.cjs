@@ -248,3 +248,21 @@ test('shows Learn Code and the restored Honors cards on desktop and mobile in bo
     }
   }
 });
+
+for (const width of [360, 1280]) {
+  test(`maize portfolio card links the 2024 project and separates the public datasets at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({width, height:800});
+    for (const lang of ['zh','en']) {
+      await page.goto('/?lang='+lang+'#global-maize');
+      const card = page.locator('#global-maize');
+      await card.scrollIntoViewIfNeeded();
+      await expect(card.getByRole('heading', {name:lang==='en'?'Global Maize Data Management System':'全球玉米数据管理系统'})).toBeVisible();
+      await expect(card.locator('.project-date')).toHaveText('2024');
+      await expect(card.locator('.project-detail').last()).toContainText(/2026.*64.*20/);
+      await expect(page.locator('a[href="https://github.com/pbr2002/global-maize-platform"]')).toHaveCount(1);
+      await expect.poll(() => card.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+      expect(await card.evaluate(el => el.scrollWidth <= el.clientWidth+1)).toBeTruthy();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+    }
+  });
+}

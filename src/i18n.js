@@ -1,5 +1,14 @@
 // Translate text nodes in place so the globe, icons and animation targets survive switching.
 const translations = new Map(Object.entries({
+"供需分析看板 · 公开版 2.0":"Supply and demand dashboard · v2.0",
+"本科项目 / 05":"UNDERGRADUATE PROJECT / 05",
+"全球玉米数据管理系统":"Global Maize Data Management System",
+"数据分析":"Data analysis",
+"把玉米生产和供需数据整理进 MySQL，用 FineBI 制作看板，对照不同时期的产量和消费量。":"Organised maize production, supply and demand data in MySQL and built FineBI dashboards to compare production and consumption over time.",
+"公开版本":"Public release",
+"2026 年在 Codex 协助下修复并发布 2.0 版。交互图表展示 1961–2024 年的 64 条年度记录；独立的国家视图比较 20 个国家的快照，快照不含年份。":"In 2026, I fixed issues with help from Codex and published version 2.0. Its charts show 64 annual records from 1961 to 2024. A separate view compares 20 country snapshots with no recorded year.",
+"查看玉米数据平台源码":"View the maize platform source",
+
 '代码库导航':'Codebase navigation',
 '项目架构':'Project architecture',
 '学习路线 → 源码':'Guided learning → Source code',

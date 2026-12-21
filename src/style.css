@@ -102,3 +102,5 @@ html[lang="en"] .education-heading h3{font-size:21px}html[lang="en"] .education-
 }
 
 .honors-section .section-number { color: #b3a0d8; }
+
+.maize-visual{background:radial-gradient(ellipse at center,#203d38 0,transparent 75%),#090d1b}.maize-visual img{position:relative;width:min(85%,540px);height:auto;border:1px solid var(--line);border-radius:8px;box-shadow:0 14px 36px #04050c80}

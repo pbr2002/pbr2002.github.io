@@ -6,4 +6,5 @@ await build({entryPoints:['src/main.js','src/globe.js'],bundle:true,minify:true,
 await copyFile('src/style.css','dist/assets/style.css');
 await copyFile('src/index.html','dist/index.html');
 await copyFile('src/favicon.svg','dist/favicon.svg');
+await copyFile('src/maize-dashboard.webp','dist/assets/maize-dashboard.webp');
 console.log('Built dist/ — ready for GitHub Pages.');
