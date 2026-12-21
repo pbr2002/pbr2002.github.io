@@ -103,4 +103,15 @@ html[lang="en"] .education-heading h3{font-size:21px}html[lang="en"] .education-
 
 .honors-section .section-number { color: #b3a0d8; }
 
-.maize-visual{background:radial-gradient(ellipse at center,#203d38 0,transparent 75%),#090d1b}.maize-visual img{position:relative;width:min(85%,540px);height:auto;border:1px solid var(--line);border-radius:8px;box-shadow:0 14px 36px #04050c80}
+/* Frame the source dashboard's chart using the shared portfolio window. */
+.maize-chart-wrap{padding:12px}
+.maize-chart{position:relative;overflow:hidden;aspect-ratio:768 / 258;border-radius:7px}
+.maize-chart img{position:absolute;display:block;width:133.333%;max-width:none;height:auto;left:-25.13%;top:-135.66%}
+.maize-details{margin-top:4px;border-top:1px solid var(--line)}
+.maize-details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;color:var(--purple);font-size:13px;cursor:pointer;list-style:none}
+.maize-details summary::-webkit-details-marker{display:none}
+.maize-details summary::after{content:"";width:7px;height:7px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin-right:4px}
+.maize-details[open] summary::after{transform:rotate(225deg)}
+.maize-details summary:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+.maize-details[open]>.project-detail:last-child{margin-bottom:0}
+@media(max-width:600px){.maize-chart-wrap{padding:8px}}

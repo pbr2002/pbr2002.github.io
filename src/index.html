@@ -90,14 +90,20 @@
 
 
 <article id="global-maize" class="card project-card reveal">
-<div class="project-visual maize-visual"><div class="visual-grid"></div><div class="visual-label"><span class="status-dot"></span> GLOBAL MAIZE DATA</div>
-<img src="assets/maize-dashboard.webp" width="2048" height="1387" alt="" loading="lazy" decoding="async">
-<div class="visual-footer"><span>供需分析看板 · 公开版 2.0</span><span>1961–2024</span></div></div>
-<div class="project-info"><div class="portfolio-meta"><span class="project-index">本科项目 / 05</span><time class="project-date" datetime="2024-07">2024 年 7 月</time></div>
-<h3>全球玉米数据管理系统</h3>
+<div class="project-visual portfolio-visual"><div class="visual-grid"></div><div class="visual-label"><span class="status-dot"></span> GLOBAL MAIZE DATA</div>
+<div class="portfolio-window maize-window" aria-hidden="true"><div class="portfolio-window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>年度供需看板</span><span class="portfolio-languages">2.0</span></div>
+<div class="maize-chart-wrap"><div class="maize-chart"><img src="assets/maize-dashboard.webp" width="2048" height="1387" alt="" loading="lazy" decoding="async"></div></div>
+<div class="portfolio-window-footer"><span>1961–2024</span><span>ECharts</span></div></div>
+<div class="visual-footer"><span>供需分析看板 · 公开版 2.0</span><span>DATA PLATFORM</span></div></div>
+<div class="project-info portfolio-info"><div class="portfolio-meta"><span class="project-index">本科项目 / 05</span><time class="project-date" datetime="2024-07">2024 年 7 月</time></div>
+<h3><span class="gradient-text">全球玉米数据管理系统</span></h3>
+<div class="project-detail"><h4>项目目标</h4><p>基于若依开发数据管理和查询功能，并与队友用 FineBI 分析玉米供需。</p></div>
+<div class="project-detail"><h4>公开版 2.0</h4><p>2026 年在 Codex 协助下修复并发布，展示 1961–2024 年的 64 条年度记录，以及 20 个国家的无年份快照。</p></div>
+<details class="maize-details"><summary>查看开发细节</summary>
 <div class="project-detail"><h4>原版开发</h4><p>基于若依为玉米数据做了两种入口：管理员维护 MySQL 业务数据和用户权限，普通用户可以查询、下载数据并查看预测结果。我负责登录界面、业务菜单和用户角色配置，修复了新用户注册后未分配角色、管理菜单加载失败等问题。</p></div>
 <div class="project-detail"><h4>FineBI 分析</h4><p>与队友共同用 FineBI 分析玉米供需、收获面积变化和各国生产与消费，并将玉米消费及进出口看板接入系统导航。</p></div>
-<div class="project-detail"><h4>公开版 2.0</h4><p>2026 年在 Codex 协助下修复旧版运行问题，整理本地启动脚本和回归检查后发布源码。ECharts 展示 1961–2024 年的 64 条全球年度记录；另外有一组没有年份的快照，用于比较 20 个国家。</p></div>
+<div class="project-detail"><h4>2.0 维护</h4><p>修复旧版运行问题，整理本地启动脚本和回归检查，并用 ECharts 分开展示全球年度趋势与各国快照。</p></div>
+</details>
 <div class="project-tags"><span>MySQL</span><span>FineBI</span><span>Spring Boot</span><span>Vue 2</span><span>ECharts</span></div>
 <a class="project-link" href="https://github.com/pbr2002/global-maize-platform" target="_blank" rel="noopener noreferrer">查看玉米数据平台源码 <span>↗</span></a></div></article>
 

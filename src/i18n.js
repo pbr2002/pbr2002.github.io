@@ -1,5 +1,11 @@
 // Translate text nodes in place so the globe, icons and animation targets survive switching.
 const translations = new Map(Object.entries({
+"年度供需看板":"Annual supply and demand",
+"基于若依开发数据管理和查询功能，并与队友用 FineBI 分析玉米供需。":"Built data management and search tools on RuoYi, plus a FineBI dashboard with a teammate.",
+"2026 年在 Codex 协助下修复并发布，展示 1961–2024 年的 64 条年度记录，以及 20 个国家的无年份快照。":"Updated with Codex in 2026. Browse 64 annual records (1961–2024) and undated snapshots for 20 countries.",
+"查看开发细节":"Development details",
+"2.0 维护":"v2.0 maintenance",
+
 "供需分析看板 · 公开版 2.0":"Supply and demand dashboard · v2.0",
 "本科项目 / 05":"UNDERGRADUATE PROJECT / 05",
 "全球玉米数据管理系统":"Global Maize Data Management System",
@@ -9,7 +15,7 @@ const translations = new Map(Object.entries({
 "FineBI 分析":"FineBI dashboards",
 "与队友共同用 FineBI 分析玉米供需、收获面积变化和各国生产与消费，并将玉米消费及进出口看板接入系统导航。":"Worked with a teammate to visualise maize supply and demand, changes in harvested area, and production and consumption by country. Linked the consumption and trade dashboards from the application menu.",
 "公开版 2.0":"Public release v2.0",
-"2026 年在 Codex 协助下修复旧版运行问题，整理本地启动脚本和回归检查后发布源码。ECharts 展示 1961–2024 年的 64 条全球年度记录；另外有一组没有年份的快照，用于比较 20 个国家。":"In 2026, I used Codex to help fix runtime issues and published the source with local setup scripts and regression checks. ECharts shows 64 global annual records from 1961 to 2024. A separate dataset compares 20 countries using undated snapshots.",
+"修复旧版运行问题，整理本地启动脚本和回归检查，并用 ECharts 分开展示全球年度趋势与各国快照。":"Fixed runtime issues, updated local setup scripts and regression checks, and used ECharts to keep annual global trends separate from country snapshots.",
 "查看玉米数据平台源码":"View the maize platform source",
 
 '代码库导航':'Codebase navigation',
