@@ -250,7 +250,7 @@ test('shows Learn Code and the restored Honors cards on desktop and mobile in bo
 });
 
 for (const width of [360, 1280]) {
-  test(`maize portfolio card has a chart-only preview and accessible project details at ${width}px`, async ({ page }) => {
+  test(`maize portfolio card gives the July 2024 date, individual and team work, and separates the public datasets at ${width}px`, async ({ page }) => {
     await page.setViewportSize({width, height:800});
     for (const lang of ['zh','en']) {
       await page.goto('/?lang='+lang+'#global-maize');
@@ -260,31 +260,12 @@ for (const width of [360, 1280]) {
       const date = card.locator('time.project-date');
       await expect(date).toHaveAttribute('datetime','2024-07');
       await expect(date).toHaveText(lang==='en'?'July 2024':'2024 年 7 月');
-      const details = card.locator('details.maize-details');
-      const summary = details.locator('summary');
-      const chart = card.locator('.maize-chart');
-      const clip = await chart.evaluate(el => {
-        const img = el.querySelector('img');
-        const css = getComputedStyle(el);
-        const chartBox = el.getBoundingClientRect();
-        const imgBox = img.getBoundingClientRect();
-        return {clipped:css.overflow==='hidden',trimmed:imgBox.top < chartBox.top - 45 && imgBox.left < chartBox.left - 30};
-      });
-      expect(clip).toEqual({clipped:true,trimmed:true});
-      await expect(card.locator('.project-detail').nth(1)).toContainText(/2026.*64.*20/);
-      await expect(details.locator('p').first()).toBeHidden();
-      await expect(summary).toHaveText(lang==='en'?'Development details':'查看开发细节');
-      await summary.focus();
-      await page.keyboard.press('Enter');
-      await expect(details.locator('h4')).toHaveText(lang==='en'
-        ? ['Original development','FineBI dashboards','v2.0 maintenance']
-        : ['原版开发','FineBI 分析','2.0 维护']);
-      await expect(details.locator('p').first()).toBeVisible();
-      await expect(details.locator('p').first()).toContainText(lang==='en'?'missing roles for new users':'新用户注册后未分配角色');
-      await expect(details.locator('p').nth(1)).toContainText(lang==='en'?'with a teammate':'与队友共同');
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
-      await page.keyboard.press('Space');
-      await expect(details.locator('p').first()).toBeHidden();
+      await expect(card.locator('.project-detail h4')).toHaveText(lang==='en'
+        ? ['Original development','FineBI dashboards','Public release v2.0']
+        : ['原版开发','FineBI 分析','公开版 2.0']);
+      await expect(card.locator('.project-detail').nth(0)).toContainText(lang==='en'?'missing roles for new users':'新用户注册后未分配角色');
+      await expect(card.locator('.project-detail').nth(1)).toContainText(lang==='en'?'with a teammate':'与队友共同');
+      await expect(card.locator('.project-detail').last()).toContainText(/2026.*64.*20/);
       await expect(page.locator('a[href="https://github.com/pbr2002/global-maize-platform"]')).toHaveCount(1);
       await expect.poll(() => card.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
       expect(await card.evaluate(el => el.scrollWidth <= el.clientWidth+1)).toBeTruthy();
