@@ -250,14 +250,21 @@ test('shows Learn Code and the restored Honors cards on desktop and mobile in bo
 });
 
 for (const width of [360, 1280]) {
-  test(`maize portfolio card links the 2024 project and separates the public datasets at ${width}px`, async ({ page }) => {
+  test(`maize portfolio card gives the July 2024 date, individual and team work, and separates the public datasets at ${width}px`, async ({ page }) => {
     await page.setViewportSize({width, height:800});
     for (const lang of ['zh','en']) {
       await page.goto('/?lang='+lang+'#global-maize');
       const card = page.locator('#global-maize');
       await card.scrollIntoViewIfNeeded();
       await expect(card.getByRole('heading', {name:lang==='en'?'Global Maize Data Management System':'全球玉米数据管理系统'})).toBeVisible();
-      await expect(card.locator('.project-date')).toHaveText('2024');
+      const date = card.locator('time.project-date');
+      await expect(date).toHaveAttribute('datetime','2024-07');
+      await expect(date).toHaveText(lang==='en'?'July 2024':'2024 年 7 月');
+      await expect(card.locator('.project-detail h4')).toHaveText(lang==='en'
+        ? ['Original development','FineBI dashboards','Public release v2.0']
+        : ['原版开发','FineBI 分析','公开版 2.0']);
+      await expect(card.locator('.project-detail').nth(0)).toContainText(lang==='en'?'missing roles for new users':'新用户注册后未分配角色');
+      await expect(card.locator('.project-detail').nth(1)).toContainText(lang==='en'?'with a teammate':'与队友共同');
       await expect(card.locator('.project-detail').last()).toContainText(/2026.*64.*20/);
       await expect(page.locator('a[href="https://github.com/pbr2002/global-maize-platform"]')).toHaveCount(1);
       await expect.poll(() => card.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
